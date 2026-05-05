@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TecnoInnova S.A.C. — Acceso Trabajador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./log.css">
+</head>
+<body>
+
+  <div class="bg-image"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- Partículas animadas -->
+  <div class="particles">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="login.html" class="nav-brand">
+      <div class="logo-icon">TI</div>
+      <div class="nav-texts">
+        <span class="nav-name">TecnoInnova <em>S.A.C.</em></span>
+        <span class="nav-sub">Panel de Trabajadores</span>
+      </div>
+    </a>
+    <div class="nav-right">
+      <span class="nav-badge">🔒 Acceso Restringido</span>
+      <a href="../index/index.html" class="btn-back">← Volver al inicio</a>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="main">
+
+    <!-- IZQUIERDA: Bienvenida motivacional -->
+    <div class="side left-side">
+
+      <div class="welcome-block">
+        <div class="welcome-icon">🌟</div>
+        <h2>¡Bienvenido de vuelta,<br><span>colega!</span></h2>
+        <p class="welcome-sub">Gracias por ser parte del equipo que hace grande a TecnoInnova.</p>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-mark">"</div>
+        <p id="quoteText">El éxito es la suma de pequeños esfuerzos repetidos día tras día.</p>
+        <span id="quoteAuthor">— Robert Collier</span>
+      </div>
+
+      <div class="motivation-list">
+        <div class="motiv-item">
+          <span class="motiv-icon">💪</span>
+          <div>
+            <strong>Tu esfuerzo importa</strong>
+            <p>Cada ticket resuelto es un cliente satisfecho más.</p>
+          </div>
+        </div>
+        <div class="motiv-item">
+          <span class="motiv-icon">🚀</span>
+          <div>
+            <strong>Sigue creciendo</strong>
+            <p>El aprendizaje continuo es tu mayor herramienta.</p>
+          </div>
+        </div>
+        <div class="motiv-item">
+          <span class="motiv-icon">🤝</span>
+          <div>
+            <strong>Somos un equipo</strong>
+            <p>Juntos resolvemos cualquier desafío técnico.</p>
+          </div>
+        </div>
+        <div class="motiv-item">
+          <span class="motiv-icon">🏆</span>
+          <div>
+            <strong>Excelencia en servicio</strong>
+            <p>Tu trabajo refleja la calidad de TecnoInnova.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CENTRO: Formulario login -->
+    <div class="form-panel">
+      <div class="form-card">
+
+        <div class="form-header">
+          <div class="form-logo">🛠️</div>
+          <h2>Acceso de Trabajador</h2>
+          <p>Ingresa tus credenciales del sistema</p>
+        </div>
+
+        <div class="field">
+          <label>Usuario</label>
+          <div class="input-wrap">
+            <span class="iico">👤</span>
+            <input type="text" id="usuario" placeholder="Tu usuario asignado" />
+          </div>
+          <span class="field-error" id="err-usuario"></span>
+        </div>
+
+        <div class="field">
+          <label>Contraseña</label>
+          <div class="input-wrap">
+            <span class="iico">🔑</span>
+            <input type="password" id="password" placeholder="••••••••••" />
+            <button class="toggle-pass" type="button" onclick="togglePass()">👁</button>
+          </div>
+          <span class="field-error" id="err-password"></span>
+        </div>
+
+        <div class="field">
+          <label>Área</label>
+          <div class="input-wrap select-wrap">
+            <span class="iico">🏢</span>
+            <select id="area">
+              <option value="">Selecciona tu área</option>
+              <option value="trabajador">Trabajador</option>
+              <option value="editor">editor</option>
+              <option value="administrador">Administrador</option>
+            </select>
+          </div>
+          <span class="field-error" id="err-area"></span>
+        </div>
+
+        <div class="form-options">
+          <label class="remember">
+            <input type="checkbox" id="remember" /> Recordar sesión
+          </label>
+          <a href="#" class="forgot">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button class="btn-ingresar" onclick="validar()">
+          Ingresar al Sistema
+        </button>
+
+        <div class="form-footer">
+          <p>¿Problemas para acceder? <a href="#">Contacta a IT</a></p>
+          <p class="copy">TecnoInnova S.A.C. © 2025 — Sistema Interno</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DERECHA: Info del sistema + stats -->
+    <div class="side right-side">
+
+      <div class="side-header">
+        <div class="side-icon">📊</div>
+        <h3>Estado del Sistema</h3>
+      </div>
+
+      <div class="system-status">
+        <div class="status-item">
+          <div class="status-dot green"></div>
+          <span>Servidor principal</span>
+          <strong>Operativo</strong>
+        </div>
+        <div class="status-item">
+          <div class="status-dot green"></div>
+          <span>Base de datos</span>
+          <strong>Operativo</strong>
+        </div>
+        <div class="status-item">
+          <div class="status-dot yellow"></div>
+          <span>Mantenimiento</span>
+          <strong>En proceso</strong>
+        </div>
+        <div class="status-item">
+          <div class="status-dot green"></div>
+          <span>Red interna</span>
+          <strong>Operativo</strong>
+        </div>
+      </div>
+
+      <div class="side-header">
+        <div class="side-icon">📋</div>
+        <h3>Tu acceso incluye</h3>
+      </div>
+
+      <div class="access-list">
+        <div class="access-item">🎫 Gestión de tickets</div>
+        <div class="access-item">📦 Inventario de equipos</div>
+        <div class="access-item">👥 Directorio de clientes</div>
+        <div class="access-item">📈 Reportes y estadísticas</div>
+        <div class="access-item">🔧 Órdenes de trabajo</div>
+        <div class="access-item">💬 Chat interno del equipo</div>
+      </div>
+
+      <div class="work-stats">
+        <div class="wstat">
+          <span class="wstat-n" id="hora">--:--</span>
+          <span class="wstat-l">Hora actual</span>
+        </div>
+        <div class="wstat">
+          <span class="wstat-n" id="fecha">--/--</span>
+          <span class="wstat-l">Fecha hoy</span>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="./log.js"></script>
+</body>
+</html>

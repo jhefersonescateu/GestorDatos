@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TecnoInnova — Inventario</title>
+  <link rel="stylesheet" href="../diseño.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-logo">TI</div>
+    <div class="brand-text">
+      <span class="brand-name">TecnoInnova</span>
+      <span class="brand-role">PANEL TRABAJADOR</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">PRINCIPAL</div>
+    <a href="../inicio/inicio.html" class="nav-item">
+      <span class="nav-icon">▦</span> Dashboard
+    </a>
+    <div class="nav-section-label">MIS TAREAS</div>
+    <a href="../ordenes/ordenes.html" class="nav-item">
+      <span class="nav-icon">✎</span> Mis Órdenes
+    </a>
+    <div class="nav-section-label">CONSULTA</div>
+    <a href="../inventario/inventario.html" class="nav-item active">
+      <span class="nav-icon">▤</span> Inventario
+    </a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="user-avatar" id="userAvatar">TR</div>
+    <div class="user-info">
+      <span class="user-name" id="userName">Trabajador</span>
+      <span class="user-status">● Sesión activa</span>
+    </div>
+    <button class="logout-btn" onclick="cerrarSesion()" title="Cerrar sesión">⏻</button>
+  </div>
+</aside>
+
+<main class="main-content">
+  <header class="top-header">
+    <div class="header-title">
+      <h1>Inventario</h1>
+      <span class="breadcrumb">Sistema → Inventario</span>
+    </div>
+    <div class="header-right">
+      <div class="clock-block">
+        <span class="clock-time" id="clockTime">00:00 a.m.</span>
+        <span class="clock-date" id="clockDate">01/01/2026</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS RÁPIDOS -->
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:linear-gradient(135deg,#1e6fd9,#0a3d7a)">▤</div>
+      <div class="stat-info">
+        <span class="stat-label">Total Productos</span>
+        <span class="stat-value" id="totalProductos">—</span>
+        <span class="stat-sub">en inventario</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:linear-gradient(135deg,#ef4444,#7f1d1d)">⚠</div>
+      <div class="stat-info">
+        <span class="stat-label">Stock Bajo</span>
+        <span class="stat-value" id="stockBajo">—</span>
+        <span class="stat-sub">menos de 5 unidades</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:linear-gradient(135deg,#10b981,#065f46)">✔</div>
+      <div class="stat-info">
+        <span class="stat-label">Stock Normal</span>
+        <span class="stat-value" id="stockNormal">—</span>
+        <span class="stat-sub">disponibles</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTROS -->
+  <section class="filter-bar">
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="searchInput" placeholder="Buscar por nombre o descripción..." oninput="filtrarProductos()"/>
+    </div>
+    <div class="filter-btns">
+      <button class="filter-btn active" data-cat="todos" onclick="setCatFiltro(this,'todos')">Todos</button>
+      <button class="filter-btn" data-cat="PC" onclick="setCatFiltro(this,'PC')">PC</button>
+      <button class="filter-btn" data-cat="Servidor" onclick="setCatFiltro(this,'Servidor')">Servidor</button>
+      <button class="filter-btn" data-cat="Red" onclick="setCatFiltro(this,'Red')">Red</button>
+      <button class="filter-btn" data-cat="Periférico" onclick="setCatFiltro(this,'Periférico')">Periférico</button>
+    </div>
+  </section>
+
+  <!-- TABLA -->
+  <section class="table-card">
+    <div class="table-header">
+      <span class="table-title">Productos en Inventario</span>
+      <span class="table-count" id="tableCount">Mostrando — productos</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>NOMBRE</th>
+            <th>CATEGORÍA</th>
+            <th>PRECIO</th>
+            <th>STOCK</th>
+            <th>DESCRIPCIÓN</th>
+            <th>DISPONIBILIDAD</th>
+          </tr>
+        </thead>
+        <tbody id="tablaProductos">
+          <tr><td colspan="7" class="empty-row">Cargando productos...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="trabajador-script.js"></script>
+</body>
+</html>

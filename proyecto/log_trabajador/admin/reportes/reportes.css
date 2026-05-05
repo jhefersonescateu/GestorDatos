@@ -1,0 +1,52 @@
+/* ===== GRID 2x3 GRÁFICOS ===== */
+.charts-grid-2x3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.chart-box {
+  background: #0d1830;
+  border: 1px solid rgba(56,140,255,0.1);
+  border-radius: 14px;
+  padding: 1.4rem;
+  animation: fadeUp 0.5s ease both;
+}
+.chart-box:nth-child(1) { animation-delay: 0.05s; }
+.chart-box:nth-child(2) { animation-delay: 0.10s; }
+.chart-box:nth-child(3) { animation-delay: 0.15s; }
+.chart-box:nth-child(4) { animation-delay: 0.20s; }
+.chart-box:nth-child(5) { animation-delay: 0.25s; }
+.chart-box:nth-child(6) { animation-delay: 0.30s; }
+
+.chart-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+.chart-header h3 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px; font-weight: 700; color: #c0dcff;
+}
+.chart-sub { font-size: 11px; color: rgba(100,160,255,0.4); }
+
+canvas { max-height: 220px; }
+
+/* ===== PRINT ===== */
+@media print {
+  .sidebar, .topbar, .btn-print { display: none; }
+  .main-wrap { margin-left: 0; }
+  body { background: #fff; color: #000; }
+  .chart-box { border: 1px solid #ddd; background: #fff; break-inside: avoid; }
+  .chart-header h3 { color: #000; }
+  .chart-sub { color: #666; }
+  .charts-grid-2x3 { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .cards-grid { grid-template-columns: repeat(4,1fr) !important; }
+  .card-stat { background: #f5f5f5 !important; border: 1px solid #ddd; }
+  .card-stat-label, .card-stat-trend { color: #555 !important; }
+  .card-stat-num { color: #000 !important; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1000px) {
+  .charts-grid-2x3 { grid-template-columns: 1fr; }
+}

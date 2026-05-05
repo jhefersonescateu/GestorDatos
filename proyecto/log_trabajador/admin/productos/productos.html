@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TecnoInnova — Clientes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../inicio/inicio.css">
+  <link rel="stylesheet" href="./productos.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">TI</div>
+      <div class="brand-text">
+        <span class="brand-name">TecnoInnova</span>
+        <span class="brand-sub">Panel Admin</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <a href="../inicio/inicio.html" class="nav-item">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a href="../vista_trabajadores/vista.html" class="nav-item">
+        <span class="nav-icon">👥</span> Trabajadores
+      </a>
+      <a href="../vista_clientes/clientes.html" class="nav-item ">
+        <span class="nav-icon">👤</span> Clientes
+      </a>
+
+      <div class="nav-section-label">Operaciones</div>
+      <a href="./productos.html" class="nav-item active">
+        <span class="nav-icon">📦</span> Productos
+      </a>
+      <a href="../mantenimiento/mantenimiento.html" class="nav-item">
+        <span class="nav-icon">🔧</span> Mantenimientos
+        <span class="nav-badge" id="badgeMant" style="display:none"></span>
+      </a>
+      <a href="../ventas/ventas.html" class="nav-item">
+        <span class="nav-icon">💰</span> Ventas
+      </a>
+
+      <div class="nav-section-label">Análisis</div>
+      <a href="reportes.html" class="nav-item">
+        <span class="nav-icon">📈</span> Reportes
+      </a>
+      <a href="configuracion.html" class="nav-item">
+        <span class="nav-icon">⚙️</span> Configuración
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">AD</div>
+        <div class="user-info">
+          <span class="user-name" id="sidebarNombre">Administrador</span>
+          <span class="user-role">Sesión activa</span>
+        </div>
+      </div>
+      <button class="btn-salir" onclick="salir()" title="Cerrar sesión">⬅</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-wrap">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Productos</h1>
+        <span class="page-breadcrumb">Sistema → Productos</span>
+      </div>
+      <div class="topbar-right">
+        <div class="clock-box">
+          <span id="reloj">--:--</span>
+          <span id="fechaHoy">--/--/----</span>
+        </div>
+        <button class="btn-print" onclick="window.print()">🖨 Imprimir</button>
+        <button class="btn-agregar" onclick="abrirModal('add')">+ Agregar</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- STATS -->
+      <div class="cards-grid" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="card-stat">
+          <div class="card-stat-icon" style="background:rgba(56,140,255,0.15);color:#4a9eff;">📦</div>
+          <div class="card-stat-info">
+            <span class="card-stat-label">Total Productos</span>
+            <span class="card-stat-num" id="statTotal">—</span>
+          </div>
+          <div class="card-stat-trend up">↑ registrados</div>
+        </div>
+        <div class="card-stat">
+          <div class="card-stat-icon" style="background:rgba(0,200,160,0.15);color:#00c8a0;">📅</div>
+          <div class="card-stat-info">
+            <span class="card-stat-label">Registrados hoy</span>
+            <span class="card-stat-num" id="statHoy">—</span>
+          </div>
+          <div class="card-stat-trend up">↑ nuevos</div>
+        </div>
+      </div>
+
+      <!-- TOOLBAR -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="search-wrap">
+            <span class="search-ico">🔍</span>
+            <input type="text" id="search" placeholder="Buscar por nombre o ID" oninput="filtrar()" />
+          </div>
+        </div>
+        <span class="count-label" id="countLabel">Cargando...</span>
+      </div>
+
+      <!-- TABLA -->
+      <div class="table-box">
+        <table class="data-table" id="tabla">
+          <thead>
+            <tr>
+              <th onclick="ordenar('ID')">ID ↕</th>
+              <th onclick="ordenar('NOMBRE')">Nombre ↕</th>
+              <th onclick="ordenar('CATEGORIA')">CATEGORIA ↕</th>
+              <th onclick="ordenar('PRECIO')">Precio ↕</th>
+              <th onclick="ordenar('STOCK')">Stock ↕</th>
+              <th onclick="ordenar('DESCRIPCION')">Descripcion ↕</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="8" class="loading-cell">Cargando datos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL AGREGAR / EDITAR -->
+  <div class="modal-overlay" id="modalOverlay" onclick="cerrarModal(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Agregar Producto</h3>
+        <button class="modal-close" onclick="cerrarModalBtn()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-row">
+          <div class="modal-field">
+            <label>Nombre</label>
+            <input type="text" id="m-nombre" placeholder="Ej: Monitor LG27" />
+          </div>
+          <div class="modal-field">
+            <label>Categoria</label>
+            <input type="text" id="m-categoria" placeholder="Ej: PC" maxlength="8" />
+          </div>
+        </div>
+        <div class="modal-row">
+          <div class="modal-field">
+            <label>Precio</label>
+            <input type="tel" id="m-precio" placeholder="$0.00" maxlength="12" />
+          </div>
+          <div class="modal-field">
+            <label>Stock</label>
+            <input type="text" id="m-stock" placeholder="0" />
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>Descripcion</label>
+          <input type="text" id="m-descripcion" placeholder="Detalles..."/>
+        </div>
+        <span class="modal-error" id="modalError"></span>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancelar" onclick="cerrarModalBtn()">Cancelar</button>
+        <button class="btn-guardar" id="btnGuardar" onclick="guardar()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMAR BORRAR -->
+  <div class="modal-overlay" id="modalDelete" onclick="cerrarDelete(event)">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Confirmar eliminación</h3>
+        <button class="modal-close" onclick="cerrarDeleteBtn()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="delete-msg">¿Estás seguro de que deseas eliminar a <strong id="deleteNombre"></strong>? Esta acción no se puede deshacer.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancelar" onclick="cerrarDeleteBtn()">Cancelar</button>
+        <button class="btn-delete" onclick="confirmarBorrar()">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./productos.js"></script>
+</body>
+</html> 

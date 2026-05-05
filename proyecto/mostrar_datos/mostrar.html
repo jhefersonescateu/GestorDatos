@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Trabajadores</title>
+  <link rel="stylesheet" href="./mostrar.css">
+</head>
+<body>
+  <div class="container">
+    <button class="btn-print" onclick="window.print()">🖨 Imprimir</button>
+    <h2>Usuarios del sistema</h2>
+    <input type="text" id="search" placeholder="Buscar por nombre, correo o rol..." oninput="filtrar()" />
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombres</th>
+          <th>Correo</th>
+          <th>Password</th>
+          <th>Rol</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <script src="./mostrar.js"></script>
+</body>
+</html>

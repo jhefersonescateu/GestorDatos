@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TecnoInnova — Ventas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../inicio/inicio.css">
+  <link rel="stylesheet" href="./ventas.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">TI</div>
+      <div class="brand-text">
+        <span class="brand-name">TecnoInnova</span>
+        <span class="brand-sub">Panel Admin</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <a href="../inicio/inicio.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+      <a href="../vista_trabajadores/vista.html" class="nav-item"><span class="nav-icon">👥</span> Trabajadores</a>
+      <a href="../vista_clientes/clientes.html" class="nav-item"><span class="nav-icon">👤</span> Clientes</a>
+      <div class="nav-section-label">Operaciones</div>
+      <a href="../productos/productos.html" class="nav-item"><span class="nav-icon">📦</span> Productos</a>
+      <a href="../mantenimientos/mantenimientos.html" class="nav-item"><span class="nav-icon">🔧</span> Mantenimientos</a>
+      <a href="../ventas/ventas.html" class="nav-item active"><span class="nav-icon">💰</span> Ventas</a>
+      <div class="nav-section-label">Análisis</div>
+      <a href="../reportes/reportes.html" class="nav-item"><span class="nav-icon">📈</span> Reportes</a>
+      <a href="../configuracion/configuracion.html" class="nav-item"><span class="nav-icon">⚙️</span> Configuración</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">AD</div>
+        <div class="user-info">
+          <span class="user-name" id="sidebarNombre">Administrador</span>
+          <span class="user-role">Sesión activa</span>
+        </div>
+      </div>
+      <button class="btn-salir" onclick="salir()">⬅</button>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Ventas</h1>
+        <span class="page-breadcrumb">Sistema → Ventas</span>
+      </div>
+      <div class="topbar-right">
+        <div class="clock-box">
+          <span id="reloj">--:--</span>
+          <span id="fechaHoy">--/--/----</span>
+        </div>
+        <button class="btn-print" onclick="window.print()">🖨 Imprimir</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- STATS -->
+      <div class="cards-grid" style="grid-template-columns:repeat(4,1fr);">
+        <div class="card-stat">
+          <div class="card-stat-icon" style="background:rgba(160,80,255,0.15);color:#a050ff;">💰</div>
+          <div class="card-stat-info">
+            <span class="card-stat-label">Ventas del Mes</span>
+            <span class="card-stat-num" id="statMes">—</span>
+          </div>
+          <div class="card-stat-trend up">↑ este mes</div>
+        </div>
+        <div class="card-stat">
+          <div class="card-stat-icon" style="background:rgba(0,200,160,0.15);color:#00c8a0;">✅</div>
+          <div class="card-stat-info">
+            <span class="card-stat-label">Ventas Completadas</span>
+            <span class="card-stat-num" id="statCompletadas">—</span>
+          </div>
+          <div class="card-stat-trend up">↑ total</div>
+        </div>
+        <div class="card-stat">
+          <div class="card-stat-icon" style="background:rgba(240,180,0,0.15);color:#f0c030;">⏳</div>
+          <div class="card-stat-info">
+            <span class="card-stat-label">Solicitudes Pendientes</span>
+            <span class="card-stat-num" id="statPendientes">—</span>
+          </div>
+          <div class="card-stat-trend warn">⚠ por aprobar</div>
+        </div>
+        <div class="card-stat">
+          <div class="card-stat-icon" style="background:rgba(220,50,50,0.15);color:#ff7070;">❌</div>
+          <div class="card-stat-info">
+            <span class="card-stat-label">Anuladas</span>
+            <span class="card-stat-num" id="statAnuladas">—</span>
+          </div>
+          <div class="card-stat-trend warn">↓ anuladas</div>
+        </div>
+      </div>
+
+      <!-- PESTAÑAS -->
+      <div class="tabs-wrap">
+        <button class="tab-btn active" id="tab1" onclick="cambiarTab(1)">📋 Solicitudes de Compra</button>
+        <button class="tab-btn" id="tab2" onclick="cambiarTab(2)">💰 Historial de Ventas</button>
+      </div>
+
+      <!-- PESTAÑA 1: SOLICITUDES DE COMPRA -->
+      <div class="tab-content" id="tabContent1">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="search-wrap">
+              <span class="search-ico">🔍</span>
+              <input type="text" id="searchSol" placeholder="Buscar por cliente o producto..." oninput="filtrarSolicitudes()" />
+            </div>
+            <div class="filtros">
+              <label class="fil-check"><input type="checkbox" id="fil-pendiente" checked onchange="filtrarSolicitudes()"> <span class="badge badge-pendiente">Pendiente</span></label>
+              <label class="fil-check"><input type="checkbox" id="fil-aprobado" checked onchange="filtrarSolicitudes()"> <span class="badge badge-completado">Aprobado</span></label>
+              <label class="fil-check"><input type="checkbox" id="fil-rechazado" checked onchange="filtrarSolicitudes()"> <span class="badge badge-alta">Rechazado</span></label>
+            </div>
+          </div>
+          <span class="count-label" id="countSol">Cargando...</span>
+        </div>
+        <div class="table-box">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Cliente</th><th>Producto</th>
+                <th>Cantidad</th><th>Total</th><th>Estado</th>
+                <th>Fecha</th><th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbodySol">
+              <tr><td colspan="8" class="loading-cell">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 2: HISTORIAL DE VENTAS -->
+      <div class="tab-content" id="tabContent2" style="display:none;">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="search-wrap">
+              <span class="search-ico">🔍</span>
+              <input type="text" id="searchVen" placeholder="Buscar por cliente o trabajador..." oninput="filtrarVentas()" />
+            </div>
+            <div class="filtros">
+              <label class="fil-check"><input type="checkbox" id="ven-completado" checked onchange="filtrarVentas()"> <span class="badge badge-completado">Completado</span></label>
+              <label class="fil-check"><input type="checkbox" id="ven-anulado" checked onchange="filtrarVentas()"> <span class="badge badge-alta">Anulado</span></label>
+            </div>
+          </div>
+          <span class="count-label" id="countVen">Cargando...</span>
+        </div>
+        <div class="table-box">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Cliente</th><th>Trabajador</th>
+                <th>Total</th><th>Estado</th><th>Fecha</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyVen">
+              <tr><td colspan="7" class="loading-cell">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL DETALLE VENTA -->
+  <div class="modal-overlay" id="modalDetalle" onclick="cerrarDetalle(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Detalle de Venta <span id="detalleId"></span></h3>
+        <button class="modal-close" onclick="cerrarDetalleBtn()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="detalle-info" id="detalleInfo"></div>
+        <table class="data-table" style="margin-top:1rem;">
+          <thead><tr><th>Producto</th><th>Cantidad</th><th>Precio Unit.</th><th>Subtotal</th></tr></thead>
+          <tbody id="detalleItems"></tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancelar" onclick="cerrarDetalleBtn()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMAR -->
+  <div class="modal-overlay" id="modalConfirm" onclick="cerrarConfirm(event)">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Confirmar acción</h3>
+        <button class="modal-close" onclick="cerrarConfirmBtn()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="delete-msg" id="confirmMsg"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancelar" onclick="cerrarConfirmBtn()">Cancelar</button>
+        <button class="btn-confirmar" id="btnConfirmar">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./ventas.js"></script>
+</body>
+</html>

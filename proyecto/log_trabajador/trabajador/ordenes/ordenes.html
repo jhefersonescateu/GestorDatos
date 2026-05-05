@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TecnoInnova — Mis Órdenes</title>
+  <link rel="stylesheet" href="../diseño.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-logo">TI</div>
+    <div class="brand-text">
+      <span class="brand-name">TecnoInnova</span>
+      <span class="brand-role">PANEL TRABAJADOR</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">PRINCIPAL</div>
+    <a href="../inicio/inicio.html" class="nav-item">
+      <span class="nav-icon">▦</span> Dashboard
+    </a>
+    <div class="nav-section-label">MIS TAREAS</div>
+    <a href="../ordenes/ordenes.html" class="nav-item active">
+      <span class="nav-icon">✎</span> Mis Órdenes
+    </a>
+    <div class="nav-section-label">CONSULTA</div>
+    <a href="../inventario/inventario.html" class="nav-item">
+      <span class="nav-icon">▤</span> Inventario
+    </a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="user-avatar" id="userAvatar">TR</div>
+    <div class="user-info">
+      <span class="user-name" id="userName">Trabajador</span>
+      <span class="user-status">● Sesión activa</span>
+    </div>
+    <button class="logout-btn" onclick="cerrarSesion()" title="Cerrar sesión">⏻</button>
+  </div>
+</aside>
+
+<main class="main-content">
+  <header class="top-header">
+    <div class="header-title">
+      <h1>Mis Órdenes</h1>
+      <span class="breadcrumb">Sistema → Mis Órdenes</span>
+    </div>
+    <div class="header-right">
+      <div class="clock-block">
+        <span class="clock-time" id="clockTime">00:00 a.m.</span>
+        <span class="clock-date" id="clockDate">01/01/2026</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- FILTROS -->
+  <section class="filter-bar">
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="searchInput" placeholder="Buscar por cliente o equipo..." oninput="filtrarOrdenes()"/>
+    </div>
+    <div class="filter-btns">
+      <button class="filter-btn active" data-estado="todos" onclick="setFiltro(this,'todos')">Todos</button>
+      <button class="filter-btn pendiente" data-estado="pendiente" onclick="setFiltro(this,'pendiente')">Pendiente</button>
+      <button class="filter-btn progreso" data-estado="en progreso" onclick="setFiltro(this,'en progreso')">En Progreso</button>
+      <button class="filter-btn completado" data-estado="completado" onclick="setFiltro(this,'completado')">Completado</button>
+    </div>
+  </section>
+
+  <!-- TABLA -->
+  <section class="table-card">
+    <div class="table-header">
+      <span class="table-title">Listado de Órdenes</span>
+      <span class="table-count" id="tableCount">Mostrando — órdenes</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>CLIENTE</th>
+            <th>EQUIPO</th>
+            <th>DESCRIPCIÓN</th>
+            <th>PRIORIDAD</th>
+            <th>ESTADO</th>
+            <th>FECHA INICIO</th>
+            <th>ACCIONES</th>
+          </tr>
+        </thead>
+        <tbody id="tablaOrdenes">
+          <tr><td colspan="8" class="empty-row">Cargando órdenes...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL ACTUALIZAR ESTADO -->
+<div class="modal-overlay" id="modalOverlay" onclick="cerrarModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2 class="modal-title">Actualizar Orden <span id="modalOrdenId">#—</span></h2>
+      <button class="modal-close" onclick="cerrarModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-info-grid" id="modalInfoGrid"></div>
+
+      <div class="form-group">
+        <label class="form-label">Nuevo Estado</label>
+        <select class="form-select" id="modalEstado">
+          <option value="pendiente">⏳ Pendiente</option>
+          <option value="en progreso">⚙ En Progreso</option>
+          <option value="completado">✔ Completado</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Observaciones</label>
+        <textarea class="form-textarea" id="modalObservaciones" rows="4" placeholder="Describe lo que realizaste o las notas relevantes..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="cerrarModal()">Cancelar</button>
+        <button class="btn-save" onclick="guardarCambios()">💾 Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="trabajador-script.js"></script>
+</body>
+</html>

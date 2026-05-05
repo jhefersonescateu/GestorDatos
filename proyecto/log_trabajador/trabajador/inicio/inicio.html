@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TecnoInnova — Panel Trabajador</title>
+  <link rel="stylesheet" href="../diseño.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-logo">TI</div>
+    <div class="brand-text">
+      <span class="brand-name">TecnoInnova</span>
+      <span class="brand-role">PANEL TRABAJADOR</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">PRINCIPAL</div>
+    <a href="../inicio/inicio.html" class="nav-item active" id="nav-dashboard">
+      <span class="nav-icon">▦</span> Dashboard
+    </a>
+    <div class="nav-section-label">MIS TAREAS</div>
+    <a href="../ordenes/ordenes.html" class="nav-item" id="nav-ordenes">
+      <span class="nav-icon">✎</span> Mis Órdenes
+    </a>
+    <div class="nav-section-label">CONSULTA</div>
+    <a href="../inventario/inventario.html" class="nav-item" id="nav-inventario">
+      <span class="nav-icon">▤</span> Inventario
+    </a>
+  </nav>
+
+  <div class="sidebar-user">
+    <div class="user-avatar" id="userAvatar">TR</div>
+    <div class="user-info">
+      <span class="user-name" id="userName">Trabajador</span>
+      <span class="user-status">● Sesión activa</span>
+    </div>
+    <button class="logout-btn" onclick="cerrarSesion()" title="Cerrar sesión">⏻</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main-content">
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <div class="header-title">
+      <h1>Dashboard</h1>
+      <span class="breadcrumb">Sistema → Inicio</span>
+    </div>
+    <div class="header-right">
+      <div class="clock-block">
+        <span class="clock-time" id="clockTime">00:00 a.m.</span>
+        <span class="clock-date" id="clockDate">01/01/2026</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CARDS RESUMEN -->
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg,#1e6fd9,#0a3d7a)">✎</div>
+      <div class="stat-info">
+        <span class="stat-label">Mis Órdenes Totales</span>
+        <span class="stat-value" id="totalOrdenes">—</span>
+        <span class="stat-sub">asignadas a mí</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg,#f59e0b,#92400e)">⏳</div>
+      <div class="stat-info">
+        <span class="stat-label">Pendientes</span>
+        <span class="stat-value" id="ordenesPendientes">—</span>
+        <span class="stat-sub">por atender</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg,#3b82f6,#1e40af)">⚙</div>
+      <div class="stat-info">
+        <span class="stat-label">En Progreso</span>
+        <span class="stat-value" id="ordenesProgreso">—</span>
+        <span class="stat-sub">en ejecución</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg,#10b981,#065f46)">✔</div>
+      <div class="stat-info">
+        <span class="stat-label">Completadas</span>
+        <span class="stat-value" id="ordenesCompletadas">—</span>
+        <span class="stat-sub">finalizadas</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRÁFICOS -->
+  <section class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="chart-title">Estado de mis Órdenes</span>
+        <span class="chart-sub">Distribución actual</span>
+      </div>
+      <div class="chart-wrap doughnut-wrap">
+        <canvas id="chartEstados"></canvas>
+        <div class="doughnut-center" id="doughnutCenter">—</div>
+      </div>
+      <div class="chart-legend" id="legendEstados"></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="chart-title">Órdenes por Prioridad</span>
+        <span class="chart-sub">Mis tareas asignadas</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="chartPrioridad"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÚLTIMAS ÓRDENES -->
+  <section class="table-card">
+    <div class="table-header">
+      <span class="table-title">Mis Últimas Órdenes</span>
+      <a href="../ordenes/ordenes.html" class="btn-ver-todas">Ver todas →</a>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>CLIENTE</th>
+            <th>EQUIPO</th>
+            <th>PRIORIDAD</th>
+            <th>ESTADO</th>
+            <th>FECHA INICIO</th>
+          </tr>
+        </thead>
+        <tbody id="tablaOrdenes">
+          <tr><td colspan="6" class="empty-row">Cargando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script src="./inicio.js"></script>
+</body>
+</html>

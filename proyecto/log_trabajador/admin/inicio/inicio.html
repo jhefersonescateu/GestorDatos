@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TecnoInnova — Panel Administrador</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="./inicio.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">TI</div>
+      <div class="brand-text">
+        <span class="brand-name">TecnoInnova</span>
+        <span class="brand-sub">Panel Admin</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <a href="./inicio.html" class="nav-item active">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a href="../vista_trabajadores/vista.html" class="nav-item">
+        <span class="nav-icon">👥</span> Trabajadores
+      </a>
+      <a href="../vista_clientes/clientes.html" class="nav-item">
+        <span class="nav-icon">👤</span> Clientes
+      </a>
+
+      <div class="nav-section-label">Operaciones</div>
+      <a href="../productos/productos.html" class="nav-item">
+        <span class="nav-icon">📦</span> Productos
+      </a>
+      <a href="../mantenimiento/mantenimiento.html" class="nav-item">
+        <span class="nav-icon">🔧</span> Mantenimientos
+        <span class="nav-badge" id="badgeMant">0</span>
+      </a>
+      <a href="../ventas/ventas.html" class="nav-item">
+        <span class="nav-icon">💰</span> Ventas
+      </a>
+
+      <div class="nav-section-label">Análisis</div>
+      <a href="reportes.html" class="nav-item">
+        <span class="nav-icon">📈</span> Reportes
+      </a>
+      <a href="configuracion.html" class="nav-item">
+        <span class="nav-icon">⚙️</span> Configuración
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">AD</div>
+        <div class="user-info">
+          <span class="user-name" id="sidebarNombre">Administrador</span>
+          <span class="user-role">Sesión activa</span>
+        </div>
+      </div>
+      <button class="btn-salir" onclick="salir()" title="Cerrar sesión">⬅</button>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="main-wrap">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Dashboard</h1>
+        <span class="page-breadcrumb">Sistema → Inicio</span>
+      </div>
+      <div class="topbar-right">
+        <div class="clock-box">
+          <span id="reloj">--:--</span>
+          <span id="fechaHoy">--/--/----</span>
+        </div>
+        <button class="btn-print" onclick="window.print()">🖨 Imprimir</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- ALERTAS -->
+      <div class="alerts-row" id="alertsRow"></div>
+
+      <!-- TARJETAS RESUMEN -->
+      <div class="cards-grid">
+        <div class="card-stat">
+          <div class="card-stat-icon" style="background:rgba(56,140,255,0.15);color:#4a9eff;">👤</div>
+          <div class="card-stat-info">
+            <span class="card-stat-label">Total Clientes</span>
+            <span class="card-stat-num" id="totalClientes">—</span>
+          </div>
+          <div class="card-stat-trend up">↑ activos</div>
+        </div>
+        <div class="card-stat">
+          <div class="card-stat-icon" style="background:rgba(0,200,160,0.15);color:#00c8a0;">👥</div>
+          <div class="card-stat-info">
+            <span class="card-stat-label">Trabajadores</span>
+            <span class="card-stat-num" id="totalTrabajadores">—</span>
+          </div>
+          <div class="card-stat-trend up">↑ en sistema</div>
+        </div>
+        <div class="card-stat">
+          <div class="card-stat-icon" style="background:rgba(240,180,0,0.15);color:#f0c030;">🔧</div>
+          <div class="card-stat-info">
+            <span class="card-stat-label">Solicitudes Pendientes</span>
+            <span class="card-stat-num" id="totalSolicitudes">—</span>
+          </div>
+          <div class="card-stat-trend warn">⚠ requieren atención</div>
+        </div>
+        <div class="card-stat">
+          <div class="card-stat-icon" style="background:rgba(160,80,255,0.15);color:#a050ff;">💰</div>
+          <div class="card-stat-info">
+            <span class="card-stat-label">Ventas del Mes</span>
+            <span class="card-stat-num" id="totalVentas">—</span>
+          </div>
+          <div class="card-stat-trend up">↑ este mes</div>
+        </div>
+      </div>
+
+      <!-- GRÁFICOS -->
+      <div class="charts-grid">
+        <div class="chart-box">
+          <div class="chart-header">
+            <h3>Ventas por Mes</h3>
+            <span class="chart-sub">Últimos 6 meses</span>
+          </div>
+          <canvas id="chartVentas"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-header">
+            <h3>Estado de Solicitudes</h3>
+            <span class="chart-sub">Distribución actual</span>
+          </div>
+          <canvas id="chartSolicitudes"></canvas>
+        </div>
+      </div>
+
+      <!-- TABLAS INFERIORES -->
+      <div class="tables-grid">
+
+        <!-- Últimas solicitudes -->
+        <div class="table-box">
+          <div class="table-header">
+            <h3>🔧 Últimas Solicitudes</h3>
+            <a href="mantenimientos.html" class="btn-ver-mas">Ver todas →</a>
+          </div>
+          <table class="mini-table">
+            <thead>
+              <tr><th>ID</th><th>Cliente</th><th>Tipo</th><th>Prioridad</th><th>Estado</th></tr>
+            </thead>
+            <tbody id="tablaSolicitudes">
+              <tr><td colspan="5" class="empty-row">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Últimas ventas -->
+        <div class="table-box">
+          <div class="table-header">
+            <h3>💰 Últimas Ventas</h3>
+            <a href="ventas.html" class="btn-ver-mas">Ver todas →</a>
+          </div>
+          <table class="mini-table">
+            <thead>
+              <tr><th>ID</th><th>Cliente</th><th>Total</th><th>Fecha</th><th>Estado</th></tr>
+            </thead>
+            <tbody id="tablaVentas">
+              <tr><td colspan="5" class="empty-row">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script src="./inicio.js"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TecnoInnova — Mantenimientos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../inicio/inicio.css">
+  <link rel="stylesheet" href="./mantenimiento.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">TI</div>
+      <div class="brand-text">
+        <span class="brand-name">TecnoInnova</span>
+        <span class="brand-sub">Panel Admin</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <a href="../inicio/inicio.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+      <a href="../vista_trabajadores/vista.html" class="nav-item"><span class="nav-icon">👥</span> Trabajadores</a>
+      <a href="../vista_clientes/clientes.html" class="nav-item"><span class="nav-icon">👤</span> Clientes</a>
+      <div class="nav-section-label">Operaciones</div>
+      <a href="../productos/productos.html" class="nav-item"><span class="nav-icon">📦</span> Productos</a>
+      <a href="../mantenimiento/mantenimiento.html" class="nav-item active"><span class="nav-icon">🔧</span> Mantenimientos</a>
+      <a href="../ventas/ventas.html" class="nav-item"><span class="nav-icon">💰</span> Ventas</a>
+      <div class="nav-section-label">Análisis</div>
+      <a href="../reportes/reportes.html" class="nav-item"><span class="nav-icon">📈</span> Reportes</a>
+      <a href="../configuracion/configuracion.html" class="nav-item"><span class="nav-icon">⚙️</span> Configuración</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">AD</div>
+        <div class="user-info">
+          <span class="user-name" id="sidebarNombre">Administrador</span>
+          <span class="user-role">Sesión activa</span>
+        </div>
+      </div>
+      <button class="btn-salir" onclick="salir()" title="Cerrar sesión">⬅</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-wrap">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Mantenimientos</h1>
+        <span class="page-breadcrumb">Sistema → Mantenimientos</span>
+      </div>
+      <div class="topbar-right">
+        <div class="clock-box">
+          <span id="reloj">--:--</span>
+          <span id="fechaHoy">--/--/----</span>
+        </div>
+        <button class="btn-print" onclick="window.print()">🖨 Imprimir</button>
+        <button class="btn-agregar" id="btnAgregar" onclick="abrirModalSolicitud()">+ Nueva Solicitud</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- STATS -->
+      <div class="cards-grid" style="grid-template-columns:repeat(4,1fr);">
+        <div class="card-stat">
+          <div class="card-stat-icon" style="background:rgba(240,180,0,0.15);color:#f0c030;">⏳</div>
+          <div class="card-stat-info">
+            <span class="card-stat-label">Pendientes</span>
+            <span class="card-stat-num" id="statPendiente">—</span>
+          </div>
+          <div class="card-stat-trend warn">⚠ sin atender</div>
+        </div>
+        <div class="card-stat">
+          <div class="card-stat-icon" style="background:rgba(56,140,255,0.15);color:#4a9eff;">🔄</div>
+          <div class="card-stat-info">
+            <span class="card-stat-label">En Progreso</span>
+            <span class="card-stat-num" id="statProgreso">—</span>
+          </div>
+          <div class="card-stat-trend up">↑ en curso</div>
+        </div>
+        <div class="card-stat">
+          <div class="card-stat-icon" style="background:rgba(0,200,100,0.15);color:#40e080;">✅</div>
+          <div class="card-stat-info">
+            <span class="card-stat-label">Completados</span>
+            <span class="card-stat-num" id="statCompletado">—</span>
+          </div>
+          <div class="card-stat-trend up">↑ resueltos</div>
+        </div>
+        <div class="card-stat">
+          <div class="card-stat-icon" style="background:rgba(220,50,50,0.15);color:#ff7070;">🚨</div>
+          <div class="card-stat-info">
+            <span class="card-stat-label">Prioridad Alta</span>
+            <span class="card-stat-num" id="statAlta">—</span>
+          </div>
+          <div class="card-stat-trend warn">⚠ urgentes</div>
+        </div>
+      </div>
+
+      <!-- PESTAÑAS -->
+      <div class="tabs-wrap">
+        <button class="tab-btn active" id="tab1" onclick="cambiarTab(1)">📋 Solicitudes</button>
+        <button class="tab-btn" id="tab2" onclick="cambiarTab(2)">🔧 Órdenes de Trabajo</button>
+      </div>
+
+      <!-- ── PESTAÑA 1: SOLICITUDES ── -->
+      <div class="tab-content" id="tabContent1">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="search-wrap">
+              <span class="search-ico">🔍</span>
+              <input type="text" id="searchSol" placeholder="Buscar por cliente o tipo..." oninput="filtrarSolicitudes()" />
+            </div>
+            <div class="filtros">
+              <label class="fil-check"><input type="checkbox" id="fil-pendiente" checked onchange="filtrarSolicitudes()"> <span class="badge badge-pendiente">Pendiente</span></label>
+              <label class="fil-check"><input type="checkbox" id="fil-progreso"  checked onchange="filtrarSolicitudes()"> <span class="badge badge-progreso">En Progreso</span></label>
+              <label class="fil-check"><input type="checkbox" id="fil-completado" checked onchange="filtrarSolicitudes()"> <span class="badge badge-completado">Completado</span></label>
+            </div>
+          </div>
+          <span class="count-label" id="countSol">Cargando...</span>
+        </div>
+
+        <div class="table-box">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Cliente</th><th>Tipo Equipo</th>
+                <th>Descripción</th><th>Prioridad</th><th>Estado</th>
+                <th>Asignado a</th><th>Fecha</th><th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbodySol">
+              <tr><td colspan="9" class="loading-cell">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── PESTAÑA 2: ÓRDENES ── -->
+      <div class="tab-content" id="tabContent2" style="display:none;">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="search-wrap">
+              <span class="search-ico">🔍</span>
+              <input type="text" id="searchOrd" placeholder="Buscar por trabajador o descripción..." oninput="filtrarOrdenes()" />
+            </div>
+            <div class="filtros">
+              <label class="fil-check"><input type="checkbox" id="ord-pendiente"  checked onchange="filtrarOrdenes()"> <span class="badge badge-pendiente">Pendiente</span></label>
+              <label class="fil-check"><input type="checkbox" id="ord-progreso"   checked onchange="filtrarOrdenes()"> <span class="badge badge-progreso">En Progreso</span></label>
+              <label class="fil-check"><input type="checkbox" id="ord-completado" checked onchange="filtrarOrdenes()"> <span class="badge badge-completado">Completado</span></label>
+            </div>
+          </div>
+          <span class="count-label" id="countOrd">Cargando...</span>
+        </div>
+
+        <div class="table-box">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Solicitud</th><th>Trabajador</th>
+                <th>Descripción</th><th>Observaciones</th>
+                <th>Estado</th><th>F. Inicio</th><th>F. Fin</th><th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyOrd">
+              <tr><td colspan="9" class="loading-cell">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL NUEVA SOLICITUD -->
+  <div class="modal-overlay" id="modalSolicitud" onclick="cerrarModalSol(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="titleSol">Nueva Solicitud</h3>
+        <button class="modal-close" onclick="cerrarModalSolBtn()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-row">
+          <div class="modal-field">
+            <label>Cliente</label>
+            <select id="s-cliente"></select>
+          </div>
+          <div class="modal-field">
+            <label>Tipo de Equipo</label>
+            <select id="s-tipo">
+              <option value="PC">PC / Computadora</option>
+              <option value="Servidor">Servidor</option>
+              <option value="Red">Red / Router / Switch</option>
+              <option value="Laptop">Laptop</option>
+              <option value="Impresora">Impresora</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>Descripción del problema</label>
+          <textarea id="s-descripcion" placeholder="Describe el problema detalladamente..." rows="3"></textarea>
+        </div>
+        <div class="modal-row">
+          <div class="modal-field">
+            <label>Prioridad</label>
+            <select id="s-prioridad">
+              <option value="baja">Baja</option>
+              <option value="media" selected>Media</option>
+              <option value="alta">Alta</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label>Asignar trabajador (opcional)</label>
+            <select id="s-trabajador">
+              <option value="">Sin asignar</option>
+            </select>
+          </div>
+        </div>
+        <span class="modal-error" id="errorSol"></span>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancelar" onclick="cerrarModalSolBtn()">Cancelar</button>
+        <button class="btn-guardar" id="btnGuardarSol" onclick="guardarSolicitud()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ASIGNAR TRABAJADOR -->
+  <div class="modal-overlay" id="modalAsignar" onclick="cerrarModalAsig(event)">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Asignar Trabajador</h3>
+        <button class="modal-close" onclick="cerrarModalAsigBtn()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-field">
+          <label>Solicitud #<span id="asigSolicitudId"></span></label>
+          <select id="asig-trabajador">
+            <option value="">Sin asignar</option>
+          </select>
+        </div>
+        <div class="modal-field">
+          <label>Estado</label>
+          <select id="asig-estado">
+            <option value="pendiente">Pendiente</option>
+            <option value="en progreso">En Progreso</option>
+            <option value="completado">Completado</option>
+          </select>
+        </div>
+        <span class="modal-error" id="errorAsig"></span>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancelar" onclick="cerrarModalAsigBtn()">Cancelar</button>
+        <button class="btn-guardar" onclick="guardarAsignacion()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ORDEN DE TRABAJO -->
+  <div class="modal-overlay" id="modalOrden" onclick="cerrarModalOrd(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="titleOrd">Nueva Orden de Trabajo</h3>
+        <button class="modal-close" onclick="cerrarModalOrdBtn()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-row">
+          <div class="modal-field">
+            <label>Solicitud vinculada</label>
+            <select id="o-solicitud"></select>
+          </div>
+          <div class="modal-field">
+            <label>Trabajador asignado</label>
+            <select id="o-trabajador">
+              <option value="">Selecciona trabajador</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>Descripción del trabajo</label>
+          <textarea id="o-descripcion" placeholder="Detalla el trabajo a realizar..." rows="3"></textarea>
+        </div>
+        <div class="modal-field">
+          <label>Observaciones (opcional)</label>
+          <textarea id="o-observaciones" placeholder="Notas adicionales..." rows="2"></textarea>
+        </div>
+        <div class="modal-field">
+          <label>Estado</label>
+          <select id="o-estado">
+            <option value="pendiente">Pendiente</option>
+            <option value="en progreso">En Progreso</option>
+            <option value="completado">Completado</option>
+          </select>
+        </div>
+        <span class="modal-error" id="errorOrd"></span>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancelar" onclick="cerrarModalOrdBtn()">Cancelar</button>
+        <button class="btn-guardar" id="btnGuardarOrd" onclick="guardarOrden()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMAR BORRAR -->
+  <div class="modal-overlay" id="modalDelete" onclick="cerrarDelete(event)">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Confirmar eliminación</h3>
+        <button class="modal-close" onclick="cerrarDeleteBtn()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="delete-msg">¿Estás seguro de eliminar <strong id="deleteNombre"></strong>? Esta acción no se puede deshacer.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancelar" onclick="cerrarDeleteBtn()">Cancelar</button>
+        <button class="btn-delete" onclick="confirmarBorrar()">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./mantenimiento.js"></script>
+</body>
+</html>

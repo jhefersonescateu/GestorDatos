@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TecnoInnova S.A.C. — Acceso Cliente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../login_cliente/log.css">
+</head>
+<body>
+
+  <div class="bg-image"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="login.html" class="nav-brand">
+      <div class="logo-icon">TI</div>
+      <div class="nav-texts">
+        <span class="nav-name">TecnoInnova <em>S.A.C.</em></span>
+        <span class="nav-sub">Servicios IT & Soporte Técnico</span>
+      </div>
+    </a>
+    <a href="../index/index.html" class="btn-back">← Volver al inicio</a>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="main">
+
+    <!-- IZQUIERDA: Info empresa -->
+    <div class="side left-side">
+
+      <div class="side-header">
+        <div class="side-icon">🏢</div>
+        <h3>¿Quiénes somos?</h3>
+      </div>
+      <p class="side-desc">
+        TecnoInnova S.A.C. es una empresa peruana especializada en soluciones de IT 
+        y soporte técnico con más de 12 años de experiencia atendiendo a empresas 
+        y clientes particulares en Lima y todo el Perú.
+      </p>
+
+      <div class="side-list">
+        <div class="side-list-item">
+          <span class="list-icon">⚙️</span>
+          <div>
+            <strong>Soporte Técnico</strong>
+            <p>Atención remota y presencial 24/7</p>
+          </div>
+        </div>
+        <div class="side-list-item">
+          <span class="list-icon">🌐</span>
+          <div>
+            <strong>Redes & Infraestructura</strong>
+            <p>Diseño e implementación LAN/WAN</p>
+          </div>
+        </div>
+        <div class="side-list-item">
+          <span class="list-icon">🔒</span>
+          <div>
+            <strong>Ciberseguridad</strong>
+            <p>Protección de datos y sistemas</p>
+          </div>
+        </div>
+        <div class="side-list-item">
+          <span class="list-icon">☁️</span>
+          <div>
+            <strong>Servicios Cloud</strong>
+            <p>Migración y gestión en la nube</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-stats">
+        <div class="mini-stat"><span class="mini-n">+500</span><span class="mini-l">Clientes</span></div>
+        <div class="mini-stat"><span class="mini-n">12+</span><span class="mini-l">Años</span></div>
+        <div class="mini-stat"><span class="mini-n">98%</span><span class="mini-l">Satisfacción</span></div>
+      </div>
+
+    </div>
+
+    <!-- CENTRO: Formulario -->
+    <div class="form-panel">
+      <div class="form-card">
+
+        <div class="form-header">
+          <div class="form-logo">🧑‍💼</div>
+          <h2>Acceso de Cliente</h2>
+          <p>Ingresa tus datos para continuar</p>
+        </div>
+
+        <!-- Campos -->
+        <div class="field">
+          <label>Nombre completo</label>
+          <div class="input-wrap">
+            <span class="iico">👤</span>
+            <input type="text" id="nombre" placeholder="Ej: Juan Alberto Ramos" />
+          </div>
+          <span class="field-error" id="err-nombre"></span>
+        </div>
+
+        <div class="field">
+          <label>DNI</label>
+          <div class="input-wrap">
+            <span class="iico">🪪</span>
+            <input type="text" id="dni" placeholder="8 dígitos" maxlength="8" />
+          </div>
+          <span class="field-error" id="err-dni"></span>
+        </div>
+
+        <div class="field">
+          <label>Número de teléfono</label>
+          <div class="input-wrap">
+            <span class="iico">📱</span>
+            <input type="tel" id="telefono" placeholder="Ej: 999 888 777" maxlength="12" />
+          </div>
+          <span class="field-error" id="err-telefono"></span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Edad</label>
+            <div class="input-wrap">
+              <span class="iico">🔢</span>
+              <input type="number" id="edad" placeholder="Ej: 25" min="1" max="120" />
+            </div>
+            <span class="field-error" id="err-edad"></span>
+          </div>
+          <div class="field">
+            <label>Fecha de nacimiento</label>
+            <div class="input-wrap">
+              <span class="iico">📅</span>
+              <input type="date" id="fechaNac" />
+            </div>
+            <span class="field-error" id="err-fecha"></span>
+          </div>
+        </div>
+
+        <!-- Alerta de edad -->
+        <div class="age-alert" id="ageAlert" style="display:none;">
+          <span>⚠️</span>
+          <p id="ageMsg"></p>
+        </div>
+
+        <!-- Alerta de éxito -->
+        <div class="age-ok" id="ageOk" style="display:none;">
+          <span>✅</span>
+          <p id="ageOkMsg"></p>
+        </div>
+
+        <button class="btn-ingresar" onclick="validar()">Ingresar al Portal</button>
+
+        <div class="form-footer">
+          <p>¿Necesitas ayuda? <a href="#">Contáctanos</a></p>
+          <p class="copy">TecnoInnova S.A.C. © 2025</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DERECHA: Imagen + info extra -->
+    <div class="side right-side">
+
+      <div class="right-img-wrap">
+        <!-- Cambia src por tu imagen, ej: src="imagenes/cliente1.jpg" -->
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=500&q=80" alt="Equipo TecnoInnova" class="right-img" />
+        <div class="img-caption">Nuestro equipo de expertos</div>
+      </div>
+
+      <div class="side-header">
+        <div class="side-icon">🎯</div>
+        <h3>Portal de Clientes</h3>
+      </div>
+      <p class="side-desc">
+        Desde tu portal podrás hacer seguimiento de tus tickets, 
+        revisar el estado de tus equipos y comunicarte directamente 
+        con nuestro equipo de soporte.
+      </p>
+
+      <div class="benefit-list">
+        <div class="benefit">✅ Seguimiento de tickets en tiempo real</div>
+        <div class="benefit">✅ Historial de servicios contratados</div>
+        <div class="benefit">✅ Comunicación directa con soporte</div>
+        <div class="benefit">✅ Descarga de facturas y reportes</div>
+        <div class="benefit">✅ Notificaciones de mantenimiento</div>
+      </div>
+
+      <div class="contact-box">
+        <p>📧 contacto@tecnoinnova.pe</p>
+        <p>📞 +51 999 888 777</p>
+        <p>📍 Lima, Perú</p>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="../login_cliente/log.js"></script>
+</body>
+</html>
